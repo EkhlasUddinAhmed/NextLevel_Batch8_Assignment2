@@ -8,7 +8,11 @@ const studentRouter = express.Router();
 
 // studentRouter.get('/:_id', StudentControllers.getANewStudentBYID);
 studentRouter.get('/:_id', StudentControllers.getAStudentBYID);
-studentRouter.get('/', auth(USER_ROLE.admin), StudentControllers.getAllStudents);
+studentRouter.get(
+  '/',
+  // auth(USER_ROLE.admin),
+  StudentControllers.getAllStudents,
+);
 studentRouter.delete('/:_id', StudentControllers.deleteAStudent);
 studentRouter.patch(
   '/:_id',
