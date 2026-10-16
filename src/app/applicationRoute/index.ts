@@ -4,6 +4,8 @@ import userRouter from '../modules/users/user.router';
 
 import authRouter from '../modules/Auth/Auth.router';
 import adminRouter from '../modules/Admin/admin.route';
+import anythingWithImageToCloudinaryRouter from '../modules/AnythingWithImage/AnythingWithImage.router';
+import customerRouter from '../modules/customers/customer.routes';
 
 const applicationRoute = express.Router();
 
@@ -25,6 +27,15 @@ const allRoutes = [
   {
     path: '/auth',
     route: authRouter,
+  },
+
+  {
+    path: '/anything',
+    route: anythingWithImageToCloudinaryRouter,
+  },
+  {
+    path: '/customers',
+    route: customerRouter,
   },
 ];
 

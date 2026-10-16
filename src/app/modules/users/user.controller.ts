@@ -1,4 +1,3 @@
-
 import { UserService } from './user.service';
 import sendResponse from '../../utils/sendResponse';
 import status from 'http-status';
@@ -7,7 +6,7 @@ import catchAsync from '../../utils/catchAsync';
 const createANewStudent = catchAsync(async (req, res, next) => {
   const { student, password } = req.body;
 
-  const file = req.file;
+  const file = req?.file;
   const result = await UserService.createANewStudentIntoDB(
     student,
     password,
@@ -22,23 +21,10 @@ const createANewStudent = catchAsync(async (req, res, next) => {
   });
 });
 
-const createANewFaculty = catchAsync(async (req, res, next) => {
-  const { faculty, password } = req.body;
-  const file = req.file;
-  const result = await UserService.createANewFacultyIntoDB(password, faculty,file);
-
-  sendResponse(res, {
-    statusCode: status.OK,
-    success: true,
-    message: 'A New Faculty is created successfully...!!',
-    data: result,
-  });
-});
-
 const createANewAdmin = catchAsync(async (req, res, next) => {
   const { admin, password } = req.body;
-  const file=req.file
-  const result = await UserService.createANewAdminIntoDB(password, admin,file);
+  const file = req.file;
+  const result = await UserService.createANewAdminIntoDB(admin, password, file);
 
   sendResponse(res, {
     statusCode: status.OK,
@@ -54,14 +40,13 @@ const getMe = catchAsync(async (req, res, next) => {
   sendResponse(res, {
     statusCode: status.OK,
     success: true,
-    message: 'Your data  is retrieved successfully...!!',
+    message: 'My data  is retrieved successfully...!!',
     data: result,
   });
 });
 
 export const UserController = {
   createANewStudent,
-  createANewFaculty,
   createANewAdmin,
   getMe,
 };

@@ -1,31 +1,26 @@
-import mongoose, { Query } from 'mongoose';
+import mongoose from 'mongoose';
 import AppError from '../../Errors/AppError';
 import config from '../../config';
 
-import { TStudent, TStudentModel } from '../students/student.interface';
+import { TStudent } from '../students/student.interface';
 import { StudentModel } from '../students/student.model';
 import { TUser } from './user.interface';
 import { UserModel } from './user.model';
-import {
-  generateAdminId,
-  generateFacultyId,
-  generateStudentId,
-} from './user.utils';
+
 import status from 'http-status';
 
-import { TAdmin, TAdminModel } from '../Admin/admin.interface';
-import { AdminModel } from '../Admin/admin.model';
 import { JwtPayload } from 'jsonwebtoken';
-import {
-  deleteImageFileFromUploadsFolder,
-  sendImageToCloudinary,
-} from '../../utils/sendImageToCloudinary';
+import { sendImageToCloudinary } from '../../utils/sendImageToCloudinary';
+import { TAdmin } from '../Admin/admin.interface';
+import { AdminModel } from '../Admin/admin.model';
+import { USER_ROLE } from '../Auth/Auth.constant';
 const createANewStudentIntoDB = async (
   student: TStudent,
   password: string,
   file: any,
 ) => {
   const user: Partial<TUser> = {};
+  console.log('From Create Student: Student is:', student);
 
   const isStudentExists = await StudentModel.findOne({ email: student?.email });
 
@@ -40,9 +35,10 @@ const createANewStudentIntoDB = async (
 
   user.role = 'student';
   user.email = student.email;
+  user.name=student.name;
   // CLOUDINARY RELATED FUNCTIONALITY STARTS HERE......................!!!!
   if (file) {
-    const imageName = `${student?.name?.firstName}-${user.userId}`;
+    const imageName = `St:${Date.now()}-${student?.name}`;
     const cloudinaryResult = await sendImageToCloudinary(file.path, imageName);
 
     const profileImage = cloudinaryResult?.secure_url;
@@ -59,18 +55,18 @@ const createANewStudentIntoDB = async (
       throw new AppError(status.BAD_REQUEST, 'Failed to create user...!!!');
     }
 
-    student.id = newUser[0].userId;
+    // student.id = newUser[0].userId;
     student.user = newUser[0]._id;
 
     const createdNewStudent = await StudentModel.create([student], { session });
 
     if (!createdNewStudent.length) {
-      throw new AppError(status.BAD_REQUEST, 'Failed to create Student...!!!');
+      throw new AppError(status.BAD_REQUEST, 'Failed to Registration...!!!');
     }
 
     await session.commitTransaction();
     await session.endSession();
-    deleteImageFileFromUploadsFolder(file.path);
+    // deleteImageFileFromUploadsFolder(file.path);
     return createdNewStudent[0];
   } catch (error: any) {
     await session.abortTransaction();
@@ -80,8 +76,8 @@ const createANewStudentIntoDB = async (
 };
 
 const createANewAdminIntoDB = async (
+  admin: TAdmin,
   password: string,
-  payload: TAdmin,
   file: any,
 ) => {
   // create a user object
@@ -93,15 +89,15 @@ const createANewAdminIntoDB = async (
   //set faculty role
   user.role = 'admin';
   //set faculty email
-  user.email = payload.email;
-  user.userId = await generateAdminId();
+  user.email = admin.email;
+
   // CLOUDINARY RELATED FUNCTIONALITY STARTS HERE......................!!!!
   if (file) {
-    const imageName = `${payload?.name?.firstName}-${user.userId}`;
+    const imageName = `Adm:${Date.now()}-${admin?.name}`;
     const cloudinaryResult = await sendImageToCloudinary(file.path, imageName);
 
     const profileImage = cloudinaryResult?.secure_url;
-    payload.profileImage = profileImage;
+    admin.profileImage = profileImage;
   }
   // CLOUDINARY RELATED FUNCTIONALITY ENDS HERE......................!!!!
 
@@ -119,12 +115,12 @@ const createANewAdminIntoDB = async (
       throw new AppError(status.BAD_REQUEST, 'Failed to create user');
     }
     // set id , _id as user
-    payload.id = newUser[0].userId;
-    payload.user = newUser[0]._id; //reference _id
+
+    admin.user = newUser[0]._id; //reference _id
 
     // create a faculty (transaction-2)
 
-    const newAdmin = await AdminModel.create([payload], { session });
+    const newAdmin = await AdminModel.create([admin], { session });
 
     if (!newAdmin.length) {
       throw new AppError(status.BAD_REQUEST, 'Failed to create Admin');
@@ -132,7 +128,7 @@ const createANewAdminIntoDB = async (
 
     await session.commitTransaction();
     await session.endSession();
-    deleteImageFileFromUploadsFolder(file.path);
+    // deleteImageFileFromUploadsFolder(file.path);
     return newAdmin[0];
   } catch (err: any) {
     await session.abortTransaction();
@@ -141,33 +137,23 @@ const createANewAdminIntoDB = async (
   }
 };
 
-// const getMeFromDB = async (user: JwtPayload) => {
-//   let getUser = null;
+const getMeFromDB = async (user: JwtPayload) => {
+  let getUser = null;
 
-//   const { userId, role, email } = user;
-//   if (role === 'admin') {
-//     getUser = await AdminModel.findOne({
-//       id: userId,
-//       email,
-//     }).populate('user');
-//   }
-//   if (role === 'faculty') {
-//     getUser = await FacultyModel.findOne({
-//       id: userId,
-//       email,
-//     }).populate('user');
-//   }
-//   if (role === 'student') {
-//     getUser = await StudentModel.findOne({
-//       id: userId,
-//       email,
-//     }).populate('user');
-//   }
+  const { role, email } = user;
 
-//   return getUser;
-// };
+  if (role === USER_ROLE.admin) {
+    getUser = await AdminModel.findOne({ email }).populate('user');
+  }
+
+  if (role === USER_ROLE.student) {
+    getUser = await StudentModel.findOne({ email }).populate('user');
+  }
+
+  return getUser;
+};
 export const UserService = {
   createANewStudentIntoDB,
-
+  getMeFromDB,
   createANewAdminIntoDB,
 };

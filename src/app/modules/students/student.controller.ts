@@ -5,6 +5,7 @@ import status from 'http-status';
 import catchAsync from '../../utils/catchAsync';
 
 const getAStudentBYID = catchAsync(async (req, res, next) => {
+  
   const { _id } = req.params;
 
   const result = await StudentServices.getASingleStudentFromDBBYObjectId(_id);
@@ -18,14 +19,13 @@ const getAStudentBYID = catchAsync(async (req, res, next) => {
 });
 
 const getAllStudents = catchAsync(async (req, res, next) => {
-
-  
-  const allStudents = await StudentServices.getAllStudentsFromDB(req?.query);
+ 
+  const allStudents = await StudentServices.getAllStudentsFromDB();
 
   sendResponse(res, {
     statusCode: status.OK,
     success: true,
-    message: 'All Students  retrieve Successfully...!!!',
+    message: 'All Students are retrieved Successfully...!!!',
     data: allStudents,
   });
 });
@@ -42,22 +42,21 @@ const deleteAStudent = catchAsync(async (req, res, next) => {
   });
 });
 
-const updateAStudent = catchAsync(async (req, res, next) => {
-  const { _id } = req.params;
-  const { student } = req.body;
-  const result = await StudentServices.updateAStudentINDB(_id, student);
+// const updateAStudent = catchAsync(async (req, res, next) => {
+//   const { _id } = req.params;
+//   const { student } = req.body;
+//   const result = await StudentServices.updateAStudentINDB(_id, student);
 
-  sendResponse(res, {
-    statusCode: status.OK,
-    success: true,
-    message: 'Student is updated successfully...!!!',
-    data: result,
-  });
-});
+//   sendResponse(res, {
+//     statusCode: status.OK,
+//     success: true,
+//     message: 'Student is updated successfully...!!!',
+//     data: result,
+//   });
+// });
 
 export const StudentControllers = {
   getAStudentBYID,
   getAllStudents,
   deleteAStudent,
-  updateAStudent,
 };

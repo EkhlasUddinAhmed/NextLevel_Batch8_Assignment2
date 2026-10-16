@@ -6,25 +6,15 @@ import { UserModel } from '../users/user.model';
 import config from '../../config';
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
-export const checkingUserExistDeletedBlocked = async (userId: string) => {
-  //   Checking User is Exists Or Not.........!!!
-  const isUserExists = await UserModel.findOne({
-    userId: userId,
-  }).select('+password');
+
+export const checkingUserExistDeletedBlocked = async (email: string) => {
+  // 1.Checking User is Exists Or Not.........!!!
+  const isUserExists = await UserModel.isUserExistsCheckByEmail(email);
   if (!isUserExists) {
-    throw new AppError(status.NOT_FOUND, `User With Id:${userId} not found`);
+    throw new AppError(status.NOT_FOUND, `User With Email:${email} not found`);
   }
 
-  //   Checking User is Deleted Or Not...............!!!
-
-  if (isUserExists?.isDeleted) {
-    throw new AppError(
-      status.BAD_REQUEST,
-      `This User is Already Deleted...!!!`,
-    );
-  }
-
-  //   Checking User is Deleted Or Not...............!!!
+  // 2.Checking User is Blocked Or Not...............!!!
 
   if (isUserExists?.status === 'blocked') {
     throw new AppError(
@@ -33,25 +23,13 @@ export const checkingUserExistDeletedBlocked = async (userId: string) => {
     );
   }
 
-  return isUserExists;
-};
+  // 3.Checking User is Deleted Or Not...............!!!
 
-export const checkingUserExistPasswordCorrectDeletedBlocked = async (
-  payload: TLogIn,
-) => {
-  const isUserExists = await checkingUserExistDeletedBlocked(
-    payload.userId as string,
-  );
-
-  //   Checking Password is Correct Or Not.........!!!
-
-  const isPasswordCorrect = await bcrypt.compare(
-    payload.password as string,
-    isUserExists.password,
-  );
-
-  if (!isPasswordCorrect) {
-    throw new AppError(status.NOT_FOUND, `Wrong Password...!!!`);
+  if (isUserExists?.isDeleted) {
+    throw new AppError(
+      status.BAD_REQUEST,
+      `This User is Already Deleted...!!!`,
+    );
   }
 
   return isUserExists;
@@ -62,8 +40,8 @@ export const generateToken = async (
   secretKey: string,
   expiresIn: any,
 ) => {
-  const accessToken = await jwt.sign(loggedUser, secretKey, { expiresIn });
-  return accessToken;
+  const generatedToken = await jwt.sign(loggedUser, secretKey, { expiresIn });
+  return generatedToken;
 };
 
 export const makeAPasswordHashed = async (password: string) => {
@@ -73,11 +51,11 @@ export const makeAPasswordHashed = async (password: string) => {
 
 export const tokenCreationTimeSmallerThanPasswordChangingTime = async (
   tokenCreationTime: number,
-  PasswordChangingTime: Date,
+  PasswordChangingTime: Date, // UTC time format
 ) => {
   const convertPasswordChangingTime =
-    new Date(PasswordChangingTime).getTime() / 1000;
-  return convertPasswordChangingTime > tokenCreationTime;
+    new Date(PasswordChangingTime).getTime() / 1000; // Miliseconds/1000=seconds
+  return Math.floor(convertPasswordChangingTime) > tokenCreationTime;
 };
 
 export const sendEmail = async (to: string, html: string) => {
@@ -98,8 +76,8 @@ export const sendEmail = async (to: string, html: string) => {
       from: 'matrixedu14@gmail.com',
       to,
       subject: 'Forget Password...????✔',
-      text: 'Reset Password within 10 minits...!!!', // plain‑text body
-      html: `<h2 style="color: red; font-size: 24px;">Click On the link below and reset your password within 10 minits ...!!</h2>
+      text: 'Reset Password within 10 minutes...!!!', // plain‑text body
+      html: `<h2 style="color: red; font-size: 24px;">Click On the link below and reset your password within 10 minutes ...!!</h2>
             <h2>${html}</h2>`,
     });
 

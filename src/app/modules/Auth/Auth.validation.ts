@@ -2,9 +2,14 @@ import { z } from 'zod';
 
 const LoginValidationSchema = z.object({
   body: z.object({
-    userId: z.string({ required_error: 'User Id is must required...!!' }),
+    email: z
+      .string({
+        required_error: 'Email is required',
+        invalid_type_error: 'Email must be a string',
+      })
+      .email({ message: 'Invalid email address' }),
     password: z.string({
-      required_error: 'User Password is must required...!!',
+      required_error: 'User Password is required...!!',
     }),
   }),
 });
@@ -13,15 +18,24 @@ const ChangePasswordValidationSchema = z.object({
   body: z.object({
     oldPassword: z
       .string({ required_error: 'Old Password is  required...!!' })
-      .min(8, 'Old Password must be at least 8 characters'),
+      .min(6, 'Old Password must be at least 6 characters'),
     newPassword: z
       .string({ required_error: 'New Password is  required...!!' })
-      .min(8, 'New Password must be at least 8 characters'),
+      .min(6, 'New Password must be at least 6 characters'),
   }),
 });
 
-const refreshTokenValidationSchema = z.object({
+const cookieRefreshTokenValidationSchema = z.object({
   cookies: z.object({
+    refreshToken: z.string({
+      required_error: 'RefreshToken is  required...!!',
+    }),
+  }),
+});
+
+
+const bodyRefreshTokenValidationSchema = z.object({
+  body: z.object({
     refreshToken: z.string({
       required_error: 'RefreshToken is  required...!!',
     }),
@@ -30,28 +44,32 @@ const refreshTokenValidationSchema = z.object({
 
 const forgetPasswordValidationSchema = z.object({
   body: z.object({
-    userId: z
-      .string({
-        required_error: 'UserId is  required...!!',
-      })
-      .min(1, 'UserId must be at least 1 character'),
+    email: z.string({
+      invalid_type_error: 'Invalid Email..!!',
+      required_error: 'Email is  required...!!',
+    }),
   }),
 });
 
 const resetNewPasswordValidationSchema = z.object({
   body: z.object({
+    email: z.string({
+      invalid_type_error: 'Invalid Email..!!',
+      required_error: 'Email is  required...!!',
+    }),
     newPassword: z
       .string({
         required_error: 'New Password  is  required...!!',
       })
-      .min(8, 'New Password Must be at least 8 characters....!!'),
+      .min(6, 'New Password Must be at least 6 characters....!!'),
   }),
 });
 
 export const AuthValidation = {
   LoginValidationSchema,
   ChangePasswordValidationSchema,
-  refreshTokenValidationSchema,
+  cookieRefreshTokenValidationSchema,
+  bodyRefreshTokenValidationSchema,
   forgetPasswordValidationSchema,
   resetNewPasswordValidationSchema,
 };

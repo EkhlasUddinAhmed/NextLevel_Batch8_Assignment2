@@ -24,9 +24,9 @@ const auth = (...userRequested: TUSER_ROLE[]) => {
       config.ACCESS_TOKEN_SECRET as string,
     );
 
-    const { role, userId, iat } = decoded as JwtPayload;
+    const { email, role, iat } = decoded as JwtPayload;
 
-    const isUserExists = await checkingUserExistDeletedBlocked(userId);
+    const isUserExists = await checkingUserExistDeletedBlocked(email);
     const isPasswordChangingTimeGreater =
       await tokenCreationTimeSmallerThanPasswordChangingTime(
         iat as number,
@@ -34,15 +34,17 @@ const auth = (...userRequested: TUSER_ROLE[]) => {
       );
 
     if (isUserExists?.passwordChangedAt && isPasswordChangingTimeGreater) {
-      throw new AppError(status.UNAUTHORIZED, 'UnAuthorized Access...!!');
+      throw new AppError(
+        status.UNAUTHORIZED,
+        'UnAuthorized access for changing password..!!Please Log in Again with new password..!!',
+      );
     }
-    
 
     if (userRequested && !userRequested.includes(role)) {
       throw new AppError(status.UNAUTHORIZED, 'Unauthorized Access....!!!');
     }
 
-    // console.log({ decoded });
+    // console.log('From Authorization:', { decoded });
 
     req.user = decoded as JwtPayload;
     next();
@@ -50,11 +52,3 @@ const auth = (...userRequested: TUSER_ROLE[]) => {
 };
 
 export default auth;
-
-// decoded: {
-//   userId: 'A-0004',
-//   role: 'admin',
-//   email: 'mujibur@example.com',
-//   iat: 1746982379,
-//   exp: 1747846379
-// }

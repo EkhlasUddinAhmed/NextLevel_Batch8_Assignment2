@@ -1,40 +1,16 @@
 import { Model, Types } from 'mongoose';
 
-export type TGender = 'male' | 'female' | 'other';
-export type TBloodGroup =
-  | 'A+'
-  | 'A-'
-  | 'B+'
-  | 'B-'
-  | 'AB+'
-  | 'AB-'
-  | 'O+'
-  | 'O-';
-
-export type TUserName = {
-  firstName: string;
-  middleName?: string;
-  lastName: string;
-};
-
 export type TAdmin = {
-  id: string;
   user: Types.ObjectId;
-  designation?: string;
-  name: TUserName;
-  gender: TGender;
-  dateOfBirth?: Date;
+  name: string;
   email: string;
-  contactNo: string;
-  emergencyContactNo: string;
-  bloodGroup?: TBloodGroup;
-  presentAddress: string;
-  permanentAddress: string;
   profileImage?: string;
+  contactNo: string;
+  presentAddress: string;
   isDeleted: boolean;
 };
 
 export interface TAdminModel extends Model<TAdmin> {
   // eslint-disable-next-line no-unused-vars
-  isUserExists(_id: string): Promise<TAdmin | null>;
+  isAdminExists(email: string): Promise<TAdmin | null>;
 }

@@ -8,6 +8,8 @@ cloudinary.config({
   api_secret: config.CLOUDINARY_API_SECRET,
 });
 
+export default cloudinary;
+
 export const sendImageToCloudinary = async (
   path: string,
   imageName: string,
@@ -16,7 +18,9 @@ export const sendImageToCloudinary = async (
 
   const uploadResult = await cloudinary.uploader
     .upload(`${path}`, {
+      folder: 'anything',
       public_id: `${imageName}`,
+      resource_type:"image"
     })
     .catch((error) => {
       console.log(error);

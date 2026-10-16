@@ -7,23 +7,25 @@ import { USER_ROLE } from './Auth.constant';
 
 const authRouter = express.Router();
 
-authRouter.post(
-  '/login',
-  validateRequest(AuthValidation.LoginValidationSchema),
-  AuthController.logInUser,
-);
+authRouter.post('/login', AuthController.logInUser);
 
 authRouter.post(
   '/change-password',
-  auth(USER_ROLE.admin, USER_ROLE.faculty, USER_ROLE.student),
+  auth(USER_ROLE.admin, USER_ROLE.superAdmin, USER_ROLE.student),
   validateRequest(AuthValidation.ChangePasswordValidationSchema),
   AuthController.changePassword,
 );
 
 authRouter.post(
-  '/refresh-token',
-  validateRequest(AuthValidation.refreshTokenValidationSchema),
-  AuthController.createAccessToken,
+  '/cookie-refresh-token',
+  validateRequest(AuthValidation.cookieRefreshTokenValidationSchema),
+  AuthController.createNewAccessTokenBYCookieRefreshToken,
+);
+
+authRouter.post(
+  '/body-refresh-token',
+  validateRequest(AuthValidation.bodyRefreshTokenValidationSchema),
+  AuthController.createNewAccessTokenBYBodyRefreshToken,
 );
 
 authRouter.post(
