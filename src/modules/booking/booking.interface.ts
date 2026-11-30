@@ -1,0 +1,4 @@
+export type TTicketBooking = {
+  event_id: number;
+  tickets_booked: number;
+};

@@ -1,14 +1,15 @@
 import app from './app';
 import config from './app/config';
 
-import mongoose from 'mongoose';
 import { Server } from 'http';
-import seedSuperAdmin from './app/SuperAdmin';
+
+import { initDB } from './db';
+
 let server: Server;
 async function main() {
   try {
-    await mongoose.connect(config.DB_CONNECTION_URL as string);
-    await seedSuperAdmin();
+    await initDB();
+
     server = app.listen(config.PORT, () => {
       console.log(`SERVER IS LISTENING AT THE PORT: ${config.PORT}`);
     });
