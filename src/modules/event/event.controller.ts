@@ -60,11 +60,26 @@ const updateAEvent = catchAsync(async (req, res, next) => {
   });
 });
 
+const deleteAEvent = catchAsync(async (req, res, next) => {
+  const id = req.params.id as string;
+  const loggedUserId = req.user.id;
+
+  const result = await EventService.deleteEventFromDB(id, loggedUserId);
+
+  sendResponse(res, {
+    statusCode: status.OK,
+    success: true,
+    message: 'Event deleted successfully',
+    data: result,
+  });
+});
+
 export const EventController = {
   createANewEvent,
   getAllEvents,
   getAEvent,
   updateAEvent,
+  deleteAEvent,
 };
 
 /*

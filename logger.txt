@@ -688,3 +688,287 @@
  Method:GET| URL:/api/v1/bookings | Time:1796002055280
 
  Method:GET| URL:/api/v1/bookings | Time:1796042500148
+
+ Method:PATCH| URL:/api/v1/bookings/2/cancel | Time:1796044643468
+
+ Method:PATCH| URL:/api/v1/bookings/2/cancel | Time:1796044991064
+
+ Method:PATCH| URL:/api/v1/bookings/-2/cancel | Time:1796045015247
+
+ Method:PATCH| URL:/api/v1/bookings/ac/cancel | Time:1796045023897
+
+ Method:PATCH| URL:/api/v1/bookings/%2234%22/cancel | Time:1796045033087
+
+ Method:PATCH| URL:/api/v1/bookings/34/cancel | Time:1796045039680
+
+ Method:PATCH| URL:/api/v1/bookings/0/cancel | Time:1796045353079
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796045360447
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796045614430
+
+ Method:PATCH| URL:/api/v1/bookings/38/cancel | Time:1796045682980
+
+ Method:PATCH| URL:/api/v1/bookings/4/cancel | Time:1796045697760
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796045725491
+
+ Method:PATCH| URL:/api/v1/bookings/-1/cancel | Time:1796046087443
+
+ Method:PATCH| URL:/api/v1/bookings/%2234%22/cancel | Time:1796046099113
+
+ Method:PATCH| URL:/api/v1/bookings/ax/cancel | Time:1796046107382
+
+ Method:PATCH| URL:/api/v1/bookings/34/cancel | Time:1796046114413
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796046154992
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796046411094
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796054837568
+
+ Method:POST| URL:/api/v1/auth/login | Time:1796054855738
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796054892801
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796054974861
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796055055111
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796055126804
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796055510002
+
+ Method:POST| URL:/api/v1/auth/login | Time:1796055579730
+
+ Method:POST| URL:/api/v1/bookings | Time:1796055614663
+
+ Method:POST| URL:/api/v1/bookings | Time:1796055641174
+
+ Method:POST| URL:/api/v1/bookings | Time:1796055653647
+
+ Method:PATCH| URL:/api/v1/bookings/3/cancel | Time:1796055724572
+
+ Method:PATCH| URL:/api/v1/bookings/4/cancel | Time:1796055743090
+
+ Method:PATCH| URL:/api/v1/bookings/4/cancel | Time:1796055960403
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796055992778
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796056170435
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796056225086
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796056260461
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796057152134
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796057172172
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796057672941
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796057777556
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796057806560
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796058088183
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796058122227
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796058161963
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796058183761
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796058472739
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796058516427
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796058771646
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796059740721
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796060010166
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796060257478
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796060334146
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796060385223
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796060463752
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796060642068
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796060758457
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796060772777
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796061210243
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796061226933
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796061527519
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796061741769
+
+ Method:PATCH| URL:/api/v1/bookings/1/cancel | Time:1796061809777
+
+ Method:PATCH| URL:/api/v1/bookings/4/cancel | Time:1796062095277
+
+ Method:PATCH| URL:/api/v1/bookings/4/cancel | Time:1796062128489
+
+ Method:DELETE| URL:/api/v1/events/3 | Time:1796063140990
+
+ Method:DELETE| URL:/api/v1/events/3 | Time:1796063192498
+
+ Method:DELETE| URL:/api/v1/events/3b | Time:1796063251545
+
+ Method:DELETE| URL:/api/v1/events/-5 | Time:1796063261634
+
+ Method:DELETE| URL:/api/v1/events/ab | Time:1796063321938
+
+ Method:DELETE| URL:/api/v1/events/%224%22 | Time:1796063331762
+
+ Method:DELETE| URL:/api/v1/events/-5 | Time:1796063337046
+
+ Method:DELETE| URL:/api/v1/events/-5 | Time:1796063399221
+
+ Method:DELETE| URL:/api/v1/events/5 | Time:1796063493321
+
+ Method:POST| URL:/api/v1/events | Time:1796063743119
+
+ Method:DELETE| URL:/api/v1/events/5 | Time:1796063956366
+
+ Method:DELETE| URL:/api/v1/events/4 | Time:1796064056374
+
+ Method:DELETE| URL:/api/v1/events/3 | Time:1796064074167
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796064083541
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796064090582
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796064131393
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796064181996
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796066195012
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796066256638
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796066314555
+
+ Method:DELETE| URL:/api/v1/events/3 | Time:1796066368726
+
+ Method:DELETE| URL:/api/v1/events/3 | Time:1796066390204
+
+ Method:DELETE| URL:/api/v1/events/4 | Time:1796066409938
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796066421930
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796066743465
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796066814830
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796066934207
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796066954706
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796067143699
+
+ Method:DELETE| URL:/api/v1/events/3 | Time:1796067187033
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796067224482
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796067693198
+
+ Method:DELETE| URL:/api/v1/events/3 | Time:1796067703664
+
+ Method:DELETE| URL:/api/v1/events/4 | Time:1796067711972
+
+ Method:DELETE| URL:/api/v1/events/5 | Time:1796067722001
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796067762446
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796067880868
+
+ Method:DELETE| URL:/api/v1/events/5 | Time:1796067913739
+
+ Method:DELETE| URL:/api/v1/events/5 | Time:1796072781108
+
+ Method:DELETE| URL:/api/v1/events/7 | Time:1796074082360
+
+ Method:DELETE| URL:/api/v1/events/-7 | Time:1796074092800
+
+ Method:DELETE| URL:/api/v1/events/7 | Time:1796074098835
+
+ Method:DELETE| URL:/api/v1/events/5 | Time:1796074155344
+
+ Method:DELETE| URL:/api/v1/events/5 | Time:1796074552929
+
+ Method:DELETE| URL:/api/v1/events/4 | Time:1796074567315
+
+ Method:DELETE| URL:/api/v1/events/3 | Time:1796074602275
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796074615933
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796074632667
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796074792888
+
+ Method:DELETE| URL:/api/v1/events/2 | Time:1796074807652
+
+ Method:DELETE| URL:/api/v1/events/3 | Time:1796074814609
+
+ Method:DELETE| URL:/api/v1/events/4 | Time:1796074820070
+
+ Method:DELETE| URL:/api/v1/events/5 | Time:1796074824571
+
+ Method:DELETE| URL:/api/v1/events/6 | Time:1796074828774
+
+ Method:DELETE| URL:/api/v1/events/89 | Time:1796075336093
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796075642131
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796075752968
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796075912596
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796075966311
+
+ Method:POST| URL:/api/v1/auth/login | Time:1796076379193
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796076408969
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796076578105
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796076747199
+
+ Method:DELETE| URL:/api/v1/events/1 | Time:1796076845972
+
+ Method:DELETE| URL:/api/v1/events/4 | Time:1796076953083
+
+ Method:DELETE| URL:/api/v1/events/4 | Time:1796077050345
+
+ Method:DELETE| URL:/api/v1/events/4 | Time:1796077262682
+
+ Method:POST| URL:/api/v1/events | Time:1796077859216
+
+ Method:POST| URL:/api/v1/events | Time:1796077910402
+
+ Method:POST| URL:/api/v1/bookings | Time:1796078030779
+
+ Method:POST| URL:/api/v1/bookings | Time:1796078067450
+
+ Method:POST| URL:/api/v1/bookings | Time:1796078110144
+
+ Method:POST| URL:/api/v1/bookings | Time:1796078159013
+
+ Method:POST| URL:/api/v1/bookings | Time:1796078233013
+
+ Method:POST| URL:/api/v1/bookings | Time:1796078250561
+
+ Method:DELETE| URL:/api/v1/events/6 | Time:1796078412372
+
+ Method:DELETE| URL:/api/v1/events/6 | Time:1796078445062
+
+ Method:DELETE| URL:/api/v1/events/7 | Time:1796078528149

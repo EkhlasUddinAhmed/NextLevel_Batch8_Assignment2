@@ -36,7 +36,7 @@ export const auth = (...userRoll: TUSER_ROLE[]) => {
 
     req.user = decoded as JwtPayload;
 
-    if (userRoll.length >= 0 && !userRoll.includes(role)) {
+    if (userRoll.length > 0 && !userRoll.includes(user.rows[0].role)) {
       throw new AppError(status.FORBIDDEN, 'Forbidden Access ...!!');
     }
 

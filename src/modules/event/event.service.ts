@@ -177,68 +177,72 @@ const updateAnEventIntoDB = async (
   return result.rows[0];
 };
 
-// TODO >>>>> DELETE EVENTS 
+const deleteEventFromDB = async (evId: string, loggedUserId: number) => {
+  const eventId = Number(evId);
+  if (!Number.isSafeInteger(eventId) || eventId <= 0) {
+    throw new AppError(400, 'Invalid Event ID');
+  }
+
+  const eventResult = await pool.query(`SELECT id,organizer_id FROM events WHERE id = $1`, [
+    eventId,
+  ]);
+
+  if (eventResult.rows.length === 0) {
+    throw new AppError(status.NOT_FOUND, 'event not found');
+  }
+
+  // [ { id: 1, organizer_id: 1 } ]
+  console.log("Event is:>>>>>>>>>>>>>>>>>>>>>>>>>",eventResult.rows[0].organizer_id,loggedUserId)
+
+  if(eventResult.rows[0].organizer_id!==loggedUserId){
+     throw new AppError(status.FORBIDDEN,"not the owner")
+  }
+
+  const bookingsFound = await pool.query(
+    `
+      SELECT id,status
+      FROM bookings
+      WHERE event_id = $1
+        AND status = $2
+    `,
+    [eventId, 'confirmed'],
+  );
+
+  if (bookingsFound.rows.length > 0) {
+    throw new AppError(
+      status.BAD_REQUEST,
+      'event has confirmed bookings',
+    );
+  }
+
+   console.log(`Bookings with Particular event_id:${eventId}:`,bookingsFound.rows)
+  const deleteEventResult = await pool.query(
+    `
+      DELETE FROM events
+      WHERE id = $1
+      RETURNING *
+    `,
+    [eventId],
+  );
+
+  return null
+};
 
 export const EventService = {
   createANewEventIntoDB,
   getAllEventsFromDB,
   getAEventFromDB,
   updateAnEventIntoDB,
+  deleteEventFromDB,
 };
+
 
 /*
 
-
-
-Found Event is: {
-  id: 4,
-  title: 'Limitation Acts',
-  description: 'Deep dive into enterprise TS patterns and modular design.',
-  category: 'Legal',
-  date: 2026-12-10T10:00:00.000Z,
-  location: 'Chittagong High Court',
-  total_seats: 100,
-  available_seats: 100,
-  price: '15000.00',
-  organizer_id: 2,
-  created_at: 2026-11-29T14:17:44.829Z,
-  updated_at: 2026-11-29T14:38:43.539Z
-}
+alauddin Token:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkFsYSBVZGRpbiBBaG1lZCIsImVtYWlsIjoiYWxzQGdtYWlsLmNvbSIsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTYwNTU1ODIsImV4cCI6MTc5NjY2MDM4Mn0.ZmbvuRH7z14b-6dgLJqenk_B8f5Md5TBJMjEMtPx5XA
 
 
 
-Organizer is: {
-  id: 1,
-  name: 'Ala Uddin Ahmed',
-  email: 'als@gmail.com',
-  password: '$2b$12$dr6WcLPYzaBkCeqSgsB8t.5tGc2Xpdv2110bBgvl32.FBl8RHb3fO',
-  role: 'organizer',
-  created_at: 2026-11-28T15:11:19.122Z,
-  updated_at: 2026-11-28T15:11:19.122Z
-}
-
-
-
-
-{
-  command: 'SELECT',
-  rowCount: 1,
-  oid: null,
-  rows: [
-    {
-      id: 2,
-      title: 'Contract Reformation Summit',
-      description: 'Deep dive into enterprise TS patterns and modular design.',
-      category: 'Legal',
-      date: 2026-12-10T10:00:00.000Z,
-      location: 'Chittagong High Court',
-      total_seats: 100,
-      available_seats: 100,
-      price: '15000.00',
-      organizer_id: 1,
-      created_at: 2026-11-28T19:08:31.578Z,
-      updated_at: 2026-11-28T19:08:31.578Z
-    }
-  ],
+Ekhlas Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwibmFtZSI6IkVraGxhcyBVZGRpbiBBaG1lZCIsImVtYWlsIjoiZWtobGFzQGdtYWlsLmNvbSIsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTYwNzYzNzksImV4cCI6MTc5NjY4MTE3OX0.XGLojJvgIbGlLd1XiGKujar9Awmwg2OUFfX9XecDSvs
 
 */

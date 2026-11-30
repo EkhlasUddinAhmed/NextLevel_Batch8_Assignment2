@@ -27,6 +27,17 @@ eventRoute.get(
   EventController.getAEvent,
 );
 
-eventRoute.patch('/:id',auth(USER_ROLE.organizer),validateRequest(EventValidation.updateEventValidation) ,EventController.updateAEvent);
+eventRoute.patch(
+  '/:id',
+  auth(USER_ROLE.organizer),
+  validateRequest(EventValidation.updateEventValidation),
+  EventController.updateAEvent,
+);
+
+eventRoute.delete(
+  '/:id',
+  auth(USER_ROLE.organizer),
+  EventController.deleteAEvent,
+);
 
 export default eventRoute;
