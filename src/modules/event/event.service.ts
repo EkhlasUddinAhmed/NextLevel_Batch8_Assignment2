@@ -99,7 +99,6 @@ const updateAnEventIntoDB = async (
     throw new AppError(400, 'Invalid Event ID');
   }
 
-  
   if (Object.keys(payload).length === 0) {
     throw new AppError(
       status.BAD_REQUEST,
@@ -124,8 +123,6 @@ const updateAnEventIntoDB = async (
     throw new AppError(status.FORBIDDEN, 'Forbidden Access..!!Not the owner');
   }
 
-
-
   let newAvailableSeats: number | null = null;
   let alreadySoldOutSeats: number | null = null;
 
@@ -138,7 +135,10 @@ const updateAnEventIntoDB = async (
     newAvailableSeats = (payload.total_seats as number) - alreadySoldOutSeats;
 
     if (newAvailableSeats < 0) {
-      throw new AppError(status.UNAUTHORIZED, `total seats below tickets sold `);
+      throw new AppError(
+        status.UNAUTHORIZED,
+        `total seats below tickets sold `,
+      );
     }
   }
 
@@ -183,18 +183,17 @@ const deleteEventFromDB = async (evId: string, loggedUserId: number) => {
     throw new AppError(400, 'Invalid Event ID');
   }
 
-  const eventResult = await pool.query(`SELECT id,organizer_id FROM events WHERE id = $1`, [
-    eventId,
-  ]);
+  const eventResult = await pool.query(
+    `SELECT id,organizer_id FROM events WHERE id = $1`,
+    [eventId],
+  );
 
   if (eventResult.rows.length === 0) {
     throw new AppError(status.NOT_FOUND, 'Event not found');
   }
 
-
-
-  if(eventResult.rows[0].organizer_id!==loggedUserId){
-     throw new AppError(status.FORBIDDEN,"Forbidden Access..!!Not the owner")
+  if (eventResult.rows[0].organizer_id !== loggedUserId) {
+    throw new AppError(status.FORBIDDEN, 'Forbidden Access..!!Not the owner');
   }
 
   const bookingsFound = await pool.query(
@@ -208,12 +207,8 @@ const deleteEventFromDB = async (evId: string, loggedUserId: number) => {
   );
 
   if (bookingsFound.rows.length > 0) {
-    throw new AppError(
-      status.BAD_REQUEST,
-      'event has confirmed bookings',
-    );
+    throw new AppError(status.BAD_REQUEST, 'event has confirmed bookings');
   }
-
 
   const deleteEventResult = await pool.query(
     `
@@ -224,7 +219,7 @@ const deleteEventFromDB = async (evId: string, loggedUserId: number) => {
     [eventId],
   );
 
-  return null
+  return null;
 };
 
 export const EventService = {
@@ -234,5 +229,3 @@ export const EventService = {
   updateAnEventIntoDB,
   deleteEventFromDB,
 };
-
-

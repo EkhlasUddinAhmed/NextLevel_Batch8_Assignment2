@@ -42,10 +42,7 @@ const userLogin = catchAsync(async (req, res, next) => {
   });
 });
 
-
-
 export const AuthController = {
   signUpANewUser,
   userLogin,
-  
 };

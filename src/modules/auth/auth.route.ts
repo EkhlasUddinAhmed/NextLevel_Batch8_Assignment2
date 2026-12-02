@@ -16,5 +16,4 @@ authRoute.post(
   AuthController.userLogin,
 );
 
-
 export default authRoute;
