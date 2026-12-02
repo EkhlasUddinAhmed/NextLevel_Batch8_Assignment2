@@ -256,7 +256,7 @@ JWT_SECRET=your_jwt_secret
 JWT_EXPIRES_IN=7d
 ```
 
-Do not commit real credentials or secrets to a public repository. Use an
+I Use an
 `.env.example` file with placeholder values when sharing the project.
 
 ## Installation and Setup

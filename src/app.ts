@@ -1,13 +1,13 @@
 import express, { type Application } from 'express';
 
 import cors from 'cors';
-import fs from 'fs';
+
 import notFound from './app/middlewares/notFound';
 
 import cookieParser from 'cookie-parser';
 import config from './app/config';
 import applicationRoute from './app/applicationRoute';
-import { logger } from './app/middlewares/logger';
+
 import globalErrorHandler from './app/middlewares/globalErrorHandler';
 
 const app: Application = express();
@@ -24,7 +24,6 @@ app.use(
   }),
 );
 
-app.use(logger);
 app.use('/api/v1', applicationRoute);
 
 app.use(notFound);
