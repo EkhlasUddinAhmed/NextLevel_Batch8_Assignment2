@@ -3,6 +3,9 @@ import config from '../app/config';
 
 export const pool = new Pool({
   connectionString: config.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false,
+  },
 });
 
 export const initDB = async () => {
