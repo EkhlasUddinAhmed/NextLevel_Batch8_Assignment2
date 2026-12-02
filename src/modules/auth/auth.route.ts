@@ -15,6 +15,6 @@ authRoute.post(
   validateRequest(UserValidation.LoginValidation),
   AuthController.userLogin,
 );
-authRoute.post('/newaccesstoken', AuthController.createNewToken);
+
 
 export default authRoute;

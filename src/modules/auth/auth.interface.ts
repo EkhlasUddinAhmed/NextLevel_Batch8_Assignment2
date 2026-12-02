@@ -4,8 +4,6 @@ export type TUSER_ROLE = keyof typeof USER_ROLE;
 
 export type TjwtPayload = {
   id: number;
-  name: string;
-  email: string;
   role: string;
 };
 

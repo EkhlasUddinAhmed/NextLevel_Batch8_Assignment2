@@ -1,5 +1,5 @@
 import { ZodError } from 'zod';
-
+import jwt from 'jsonwebtoken';
 import type { NextFunction, Request, Response } from 'express';
 import type { TErrorSources } from '../interface/error';
 import AppError from '../Errors/AppError';
@@ -17,7 +17,7 @@ const globalErrorHandler = (
 
   if (error.code === '23505') {
     statusCode = 409;
-    message = '409 email already registered';
+    message = 'Email already registered';
   }
   if (error.code === '23514' || error.code === '23502') {
     statusCode = 400;
@@ -42,6 +42,16 @@ const globalErrorHandler = (
   if (error instanceof AppError) {
     statusCode = error?.statusCode;
     message = error?.message;
+  }
+
+  if (error instanceof jwt.TokenExpiredError) {
+    statusCode = 401;
+    message = 'Token has expired';
+  }
+
+  if (error instanceof jwt.JsonWebTokenError) {
+    statusCode = 401;
+    message = 'Invalid or malformed token';
   }
 
   res.status(statusCode).json({

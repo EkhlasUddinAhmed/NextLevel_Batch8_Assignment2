@@ -7,32 +7,33 @@ import AppError from '../../app/Errors/AppError';
 import status from 'http-status';
 export const auth = (...userRoll: TUSER_ROLE[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
-    const isAccesToken = req.headers.authorization;
+    const authHeader = req.headers.authorization;
+
+    const isAccesToken = authHeader?.startsWith('Bearer ')
+      ? authHeader.slice(7).trim()
+      : authHeader?.trim();
 
     if (!isAccesToken) {
-      throw new AppError(status.UNAUTHORIZED, 'missing token');
+      throw new AppError(status.UNAUTHORIZED, 'Missing token');
     }
 
     const decoded = await jwt.verify(
-      isAccesToken,
-      config.ACCESS_TOKEN_SECRET as string,
+      isAccesToken as string,
+      config.JWT_SECRET as string,
     );
 
-    const { id, name, email, role } = decoded as JwtPayload;
+    const { id } = decoded as JwtPayload;
     const user = await pool.query(
       `
-         SELECT * from Users
-         WHERE email=$1
+         SELECT role from Users
+         WHERE id=$1
          `,
-      [email],
+      [id],
     );
 
     if (user.rowCount === 0) {
       throw new AppError(status.NOT_FOUND, 'UnAuthorized Access ...!!');
     }
-    const userFound = user.rows[0];
-
-    console.log('Decoded Access Token:', { decoded, userFound });
 
     req.user = decoded as JwtPayload;
 
@@ -43,14 +44,3 @@ export const auth = (...userRoll: TUSER_ROLE[]) => {
     next();
   };
 };
-
-/*
-DEcoded Value: {
-  id: 7,
-  name: 'Bahar Uddin Ahmed',
-  email: 'bahar@gmail.com',
-  role: 'attendee',
-  iat: 1795908300,
-  exp: 1796513100
-}
-*/

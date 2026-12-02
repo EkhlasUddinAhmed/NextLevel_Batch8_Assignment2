@@ -42,27 +42,10 @@ const userLogin = catchAsync(async (req, res, next) => {
   });
 });
 
-const createNewToken = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
-  try {
-    const result = await AuthService.createNewAccessToken(
-      req.cookies.refreshToken,
-    );
-    res.status(200).json({
-      success: true,
-      message: 'New AccessToken is Created Successfully',
-      data: result,
-    });
-  } catch (err) {
-    next(err);
-  }
-};
+
 
 export const AuthController = {
   signUpANewUser,
   userLogin,
-  createNewToken,
+  
 };

@@ -77,7 +77,7 @@ const getAEventFromDB = async (eventId: string) => {
     `,
     [result.rows[0].organizer_id],
   );
-  console.log('Organizer is:', organizer.rows[0]);
+
   const { id, name, email } = organizer.rows[0];
   const organizerInfo = {
     id,
@@ -99,7 +99,7 @@ const updateAnEventIntoDB = async (
     throw new AppError(400, 'Invalid Event ID');
   }
 
-  // At least one field is required
+  
   if (Object.keys(payload).length === 0) {
     throw new AppError(
       status.BAD_REQUEST,
@@ -117,14 +117,14 @@ const updateAnEventIntoDB = async (
   );
 
   if (specificEvent.rowCount === 0) {
-    throw new AppError(status.NOT_FOUND, 'event not found');
+    throw new AppError(status.NOT_FOUND, 'Event not found');
   }
 
   if (specificEvent.rows[0].organizer_id !== loggedUserId) {
-    throw new AppError(status.FORBIDDEN, 'not the owner');
+    throw new AppError(status.FORBIDDEN, 'Forbidden Access..!!Not the owner');
   }
 
-  console.log('Found Event is:', specificEvent.rows[0]);
+
 
   let newAvailableSeats: number | null = null;
   let alreadySoldOutSeats: number | null = null;
@@ -138,7 +138,7 @@ const updateAnEventIntoDB = async (
     newAvailableSeats = (payload.total_seats as number) - alreadySoldOutSeats;
 
     if (newAvailableSeats < 0) {
-      throw new AppError(status.UNAUTHORIZED, `below tickets sold `);
+      throw new AppError(status.UNAUTHORIZED, `total seats below tickets sold `);
     }
   }
 
@@ -188,14 +188,13 @@ const deleteEventFromDB = async (evId: string, loggedUserId: number) => {
   ]);
 
   if (eventResult.rows.length === 0) {
-    throw new AppError(status.NOT_FOUND, 'event not found');
+    throw new AppError(status.NOT_FOUND, 'Event not found');
   }
 
-  // [ { id: 1, organizer_id: 1 } ]
-  console.log("Event is:>>>>>>>>>>>>>>>>>>>>>>>>>",eventResult.rows[0].organizer_id,loggedUserId)
+
 
   if(eventResult.rows[0].organizer_id!==loggedUserId){
-     throw new AppError(status.FORBIDDEN,"not the owner")
+     throw new AppError(status.FORBIDDEN,"Forbidden Access..!!Not the owner")
   }
 
   const bookingsFound = await pool.query(
@@ -215,7 +214,7 @@ const deleteEventFromDB = async (evId: string, loggedUserId: number) => {
     );
   }
 
-   console.log(`Bookings with Particular event_id:${eventId}:`,bookingsFound.rows)
+
   const deleteEventResult = await pool.query(
     `
       DELETE FROM events
@@ -237,12 +236,3 @@ export const EventService = {
 };
 
 
-/*
-
-alauddin Token:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkFsYSBVZGRpbiBBaG1lZCIsImVtYWlsIjoiYWxzQGdtYWlsLmNvbSIsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTYwNTU1ODIsImV4cCI6MTc5NjY2MDM4Mn0.ZmbvuRH7z14b-6dgLJqenk_B8f5Md5TBJMjEMtPx5XA
-
-
-
-Ekhlas Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwibmFtZSI6IkVraGxhcyBVZGRpbiBBaG1lZCIsImVtYWlsIjoiZWtobGFzQGdtYWlsLmNvbSIsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTYwNzYzNzksImV4cCI6MTc5NjY4MTE3OX0.XGLojJvgIbGlLd1XiGKujar9Awmwg2OUFfX9XecDSvs
-
-*/

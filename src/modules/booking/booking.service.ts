@@ -17,13 +17,13 @@ const createANewBookingIntoDB = async (
   );
 
   if (result.rowCount === 0) {
-    throw new AppError(status.NOT_FOUND, ' event not found');
+    throw new AppError(status.NOT_FOUND, ' Event not found');
   }
 
   if (result.rows[0].organizer_id === loggedUserId) {
     throw new AppError(
       status.FORBIDDEN,
-      ' organizers cannot book their own events',
+      'Forbidden Access..!! Organizers cannot book their own events',
     );
   }
 
@@ -42,8 +42,6 @@ const createANewBookingIntoDB = async (
   }
 
   const totalPrice = result.rows[0].price * payload.tickets_booked;
-
-  console.log('FRom Booking SErvice..events is:', result.rows[0], totalPrice);
 
   const newBookingResult = await pool.query(
     `
@@ -65,8 +63,6 @@ const createANewBookingIntoDB = async (
 
   const presentAvailableSeats =
     result.rows[0].available_seats - payload.tickets_booked;
-
-  console.log({ presentAvailableSeats });
 
   const updateEventResult = await pool.query(
     `
@@ -110,8 +106,6 @@ const getMyAllBookings = async (loggedUser: number) => {
     [loggedUser],
   );
 
-  // console.log('All My Bookings are:', allMyBokingsResult.rows);
-
   const reshuffleMyBookings = await Promise.all(
     allMyBokingsResult.rows.map(async (booking) => {
       const { attendee_id, updated_at, event_id, ...remaningBookingFields } =
@@ -129,8 +123,6 @@ const getMyAllBookings = async (loggedUser: number) => {
       return { ...remaningBookingFields, event: { id, title, date, location } };
     }),
   );
-
-  console.log({ reshuffleMyBookings });
 
   return reshuffleMyBookings;
 };
@@ -173,12 +165,6 @@ const cancelMyBooking = async (bookingId: string, loggedUser: number) => {
       SELECT date,available_seats FROM events WHERE id=$1
     `,
     [bookingResult.rows[0].event_id],
-  );
-
-  console.log(
-    'FRom Cancelling Booking, Event is  is:>>>>>>>>>>>>>>>>>>>',
-    eventResult.rows[0],
-    bookingResult.rows[0].tickets_booked,
   );
 
   if (eventResult.rows[0].date.getTime() <= Date.now()) {
