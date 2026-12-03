@@ -4,10 +4,11 @@
   "description": "",
   "license": "ISC",
   "author": "",
+  "type":"module",
   "main": "src/server.ts",
   "scripts": {
     "build": "tsup",
-    "start": "node  dist/server.js",
+    "start": "node --trace-warnings dist/server.js",
     "dev": "tsx watch src/server.ts",
     "lint": "eslint src --ext .ts",
     "lint:fix": "npx eslint src --fix",
