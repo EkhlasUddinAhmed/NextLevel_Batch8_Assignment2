@@ -31,6 +31,12 @@ app.use('/', (req:Request, res: Response) => {
 });
 app.use('/api/v1', applicationRoute);
 
+app.use('/', (req:Request, res: Response) => {
+  res.status(200).json({
+    message: 'WellCome to NEXT_LEVEL_Assignment 2',
+  });
+});
+
 app.use(notFound);
 
 app.use(globalErrorHandler);
