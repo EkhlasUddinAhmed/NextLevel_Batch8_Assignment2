@@ -1,4 +1,8 @@
-import express, { type Application,type Request, type Response} from 'express';
+import express, {
+  type Application,
+  type Request,
+  type Response,
+} from 'express';
 
 import cors from 'cors';
 
@@ -9,7 +13,6 @@ import config from './app/config';
 import applicationRoute from './app/applicationRoute';
 
 import globalErrorHandler from './app/middlewares/globalErrorHandler';
-
 
 const app: Application = express();
 
@@ -24,18 +27,13 @@ app.use(
     allowedHeaders: ['Content-Type', 'Authorization'],
   }),
 );
-app.use('/', (req:Request, res: Response) => {
+app.get('/', (req: Request, res: Response) => {
   res.status(200).json({
-    message: 'WellCome to NEXT_LEVEL_Assignment 2',
+    success: true,
+    message: 'Welcome to NEXT_LEVEL_Assignment 2',
   });
 });
 app.use('/api/v1', applicationRoute);
-
-app.use('/', (req:Request, res: Response) => {
-  res.status(200).json({
-    message: 'WellCome to NEXT_LEVEL_Assignment 2',
-  });
-});
 
 app.use(notFound);
 
