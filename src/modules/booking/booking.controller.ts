@@ -4,9 +4,10 @@ import sendResponse from '../../app/utils/sendResponse';
 import { BookingService } from './booking.service';
 
 const createANewBooking = catchAsync(async (req, res, next) => {
+  const loggedUserId = req?.user?.id as number;
   const result = await BookingService.createANewBookingIntoDB(
     req.body,
-    req.user.id,
+    loggedUserId,
   );
 
   sendResponse(res, {
@@ -18,7 +19,8 @@ const createANewBooking = catchAsync(async (req, res, next) => {
 });
 
 const getMyAllBookings = catchAsync(async (req, res, next) => {
-  const result = await BookingService.getMyAllBookings(req.user.id);
+  const loggedUserId = req?.user?.id as number;
+  const result = await BookingService.getMyAllBookings(loggedUserId);
 
   sendResponse(res, {
     statusCode: status.OK,
@@ -30,7 +32,8 @@ const getMyAllBookings = catchAsync(async (req, res, next) => {
 
 const cancelMyBooking = catchAsync(async (req, res, next) => {
   const bookedId = req.params.id as string;
-  const result = await BookingService.cancelMyBooking(bookedId, req.user.id);
+  const loggedUserId = req?.user?.id as number;
+  const result = await BookingService.cancelMyBooking(bookedId, loggedUserId);
 
   sendResponse(res, {
     statusCode: status.OK,

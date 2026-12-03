@@ -4,10 +4,10 @@ import sendResponse from '../../app/utils/sendResponse';
 import { EventService } from './event.service';
 
 const createANewEvent = catchAsync(async (req, res, next) => {
-  console.log('FRom Controller>>>>>>>>>>>>>User is:', req.user);
+  const loggedUserId = req?.user?.id as number;
   const result = await EventService.createANewEventIntoDB(
     req.body,
-    req.user.id,
+    loggedUserId,
   );
 
   sendResponse(res, {
@@ -44,7 +44,7 @@ const getAEvent = catchAsync(async (req, res, next) => {
 const updateAEvent = catchAsync(async (req, res, next) => {
   console.log('From updateController function: logged user is:', req.user);
   const id = req.params.id as string;
-  const loggedUserId = req.user.id;
+  const loggedUserId = req?.user?.id as number;
 
   const result = await EventService.updateAnEventIntoDB(
     id,
@@ -62,7 +62,7 @@ const updateAEvent = catchAsync(async (req, res, next) => {
 
 const deleteAEvent = catchAsync(async (req, res, next) => {
   const id = req.params.id as string;
-  const loggedUserId = req.user.id;
+  const loggedUserId = req?.user?.id as number;
 
   const result = await EventService.deleteEventFromDB(id, loggedUserId);
 
@@ -81,15 +81,3 @@ export const EventController = {
   updateAEvent,
   deleteAEvent,
 };
-
-/*
-
-From updateController function: logged user is: {
-  id: 1,
-  name: 'Ala Uddin Ahmed',
-  email: 'als@gmail.com',
-  role: 'organizer',
-  iat: 1795980803,
-  exp: 1796585603
-}
-*/

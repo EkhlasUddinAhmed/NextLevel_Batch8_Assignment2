@@ -17,7 +17,7 @@ export const auth = (...userRoll: TUSER_ROLE[]) => {
       throw new AppError(status.UNAUTHORIZED, 'Missing token');
     }
 
-    const decoded = await jwt.verify(
+    const decoded = jwt.verify(
       isAccesToken as string,
       config.JWT_SECRET as string,
     );
